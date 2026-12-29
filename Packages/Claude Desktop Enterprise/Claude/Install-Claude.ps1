@@ -7,15 +7,6 @@ Param (
 
 
 if ($install) {
-# One time set of sample policies - Make sure to adjust these to suit your environment
-New-Item -Path "HKLM:\SOFTWARE\Policies\Claude" -Force
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "disableAutoUpdates" -Value 0 -Type DWord
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isDesktopExtensionEnabled" -Value 1 -Type DWord
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isDesktopExtensionDirectoryEnabled" -Value 1 -Type DWord
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isLocalDevMcpEnabled" -Value 1 -Type DWord
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isClaudeCodeForDesktopEnabled" -Value 1 -Type DWord
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "secureVmFeaturesEnabled" -Value 1 -Type DWord
-
 # One-time cleanup of self-installed claude environments
 gci C:\Users\*\AppData\Local\AnthropicClaude | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
