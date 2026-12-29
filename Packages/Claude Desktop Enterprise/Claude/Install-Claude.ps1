@@ -28,6 +28,5 @@ Copy-Item "$PsScriptRoot\Claude.lnk" "$Env:Public\Desktop\Claude.lnk" -Force
 
 if ($uninstall) {
 Get-AppxPackage -AllUsers | Where-Object { $_.Name -like "*Claude*" } | Remove-AppxPackage -AllUsers
-Remove-Item "C:\ProgramData\Cook\CookClaudeInstalled.dat" -Force -ErrorAction SilentlyContinue
 Remove-Item "$Env:Public\Desktop\Claude.lnk" -Force -ErrorAction SilentlyContinue
 }
