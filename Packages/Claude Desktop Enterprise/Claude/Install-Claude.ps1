@@ -7,7 +7,7 @@ Param (
 
 
 if ($install) {
-# One time set of policies
+# One time set of sample policies - Make sure to adjust these to suit your environment
 New-Item -Path "HKLM:\SOFTWARE\Policies\Claude" -Force
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "disableAutoUpdates" -Value 0 -Type DWord
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isDesktopExtensionEnabled" -Value 1 -Type DWord
@@ -24,6 +24,7 @@ Add-AppxProvisionedPackage -Online -PackagePath "$PsScriptRoot\Claude.msix" -Ski
 
 # Copy desktop shortcut to all users desktops
 Copy-Item "$PsScriptRoot\Claude.lnk" "$Env:Public\Desktop\Claude.lnk" -Force
+}
 
 if ($uninstall) {
 Get-AppxPackage -AllUsers | Where-Object { $_.Name -like "*Claude*" } | Remove-AppxPackage -AllUsers
